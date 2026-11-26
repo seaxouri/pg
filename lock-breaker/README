@@ -1,0 +1,193 @@
+This is a python utility for Project Gorgon that will help folks unlock the
+Minotaur Vaults inside the War Caches that are available in the Ilmari Desert Zone.
+
+This script will work on Windows, Linux or WSL (Linux under Windows)
+
+Install Python
+--------------
+To install python on Windows, google 'Windows 11 python' and use any of the methods provided.
+To test python, open a command prompt or PowerShell terminal and run "python --version".
+You should see something like:
+	python --version
+	Python 3.15.2
+
+Get Utility
+-----------
+Once you have established that python is installed, you can download this utility.
+You can download the zip and extract it or use git directly.
+
+Example:	
+	git clone https://github.com/seaxouri/pg.git
+
+
+Run Utility
+-----------
+Once the script is installed, run it as follows, from a command prompt (alt+r then cmd.exe)
+
+	cd pg/lock-breaker
+	python lock-breaker.py
+
+You should see something like this.
+
+	C:\Users\yourname\pg\lock-breaker>python lock-breaker.py
+	Full symbol set:
+	a b c f e m p q s t w x
+
+	Enter 6 symbols to use (space-separated).
+	Use '?' for one wildcard symbol that can match ANY of the 12 symbols.
+	>
+
+Instructions
+------------
+As this tool is text based, we first have to learn how to map the graphical runes inside
+the game to a letter of the alphabet.
+
+You can view an image of the graphical runes on the wiki here:
+	https://wiki.projectgorgon.com/wiki/Safecracking
+	https://wiki.projectgorgon.com/wiki/File:Minotaurcache1.png
+
+The letters to use are a b c f e m p q s t w x, as shown when first running the utility above.
+They are almost in order, except for E and F, which are reversed.
+A - looks like an upside-down L, but is the first rune and letter, so easy to remember.
+B, C and F look very similar to the rune they map to.
+E looks like two Es back-to-back. Not too hard to remember.
+M looks like the rune.
+P looks sort of like a P (it looks more like a D, but since it comes after M, I use P)
+Q looks like a Q with an extra tail off to the lower left. The hardest to visualize, but not a big deal, imo.
+S and T look like their runes.
+W looks like a W mirrored top-to-bottom (similar to the E). Just don't confuse it with M.
+X looks like the rune.
+
+Once you know the mappings, the rest is pretty easy.
+
+Note: If you mess up, just press control-c to exit and start again. You will need to start the instructions from the beginning if you do.
+
+Step 1
+------
+You need to locate all 6 runes in the zone. 
+Launch the lock-breaker utility and enter in all the known runes, seperated by a space.
+If you cannot locate a rune, use '?' to indicate an unknown rune.
+In this example, I know 5 runes (a,c,q,e,p). You can enter the runes in any order.
+
+	python ./lock-breaker.py
+	Full symbol set:
+	a b c f e m p q s t w x
+
+	Enter 6 symbols to use (space-separated).
+	Use '?' for one wildcard symbol that can match ANY of the 12 symbols.
+	> a c q e p ?
+
+Step 2
+------
+In the game, enter the first two known runes, twice each.
+In this example, we will select AACC in the game itself, and note what the game tells us (the two numbers).
+For this example, the game returned 0,2.
+Enter the pattern you used (use lowercase letters only please) with NO spaces here, and press Enter.
+Next, enter the numbers the game returned with, separated by a space.
+
+	Enter your guess (4 symbols, no spaces):
+	> aacc
+	Enter exact and misplaced counts on one line (e.g., '1 2'):
+	> 0 2
+	Remaining possible patterns: 600
+
+Step 3
+------
+Similar to step 2, but enter the next two known runes, twice each.
+In this example, we will select QQEE.
+The game returned 0,1 so we will enter the information as follows.
+
+	Enter your guess (4 symbols, no spaces):
+	> qqee
+	Enter exact and misplaced counts on one line (e.g., '1 2'):
+	> 0 1
+	Remaining possible patterns: 96
+
+Step 4
+-------
+Similar to step 2 and 3, but enter the last two known runes, twice each.
+As we do not know the last run, we will pick one we have not already picked.
+I usually start from the beginning. Since A was already in our list, the next
+available rune is B. So, in this example, we will select PPBB.
+The game returned 0,0, so we will enter the information as follows.
+
+	Enter your guess (4 symbols, no spaces):
+	> ppbb
+	Enter exact and misplaced counts on one line (e.g., '1 2'):
+	> 0 0
+	Remaining possible patterns: 72
+
+Step 5 (only needed when not all 6 runes are known)
+---------------------------------------------------
+Similar to the previous steps, but continue to select the remaining unchosen runes,
+two at a time, twice each. As we have already selected A,C,Q,E,P,B the remaining
+runes are F,M,S,T,W,X.
+So select FFMM, then SSTT then WWXX and enter the numbers returned for each.
+In most cases this will be 0,0.
+Once you discover the 6th run (a 1,0 or 0,1 will be returned), you can skip to Step 6.
+
+
+Step 6
+------
+At this point all the known runes should have been determined (keep in mind that
+any rune can be used more than once, so AAAA is a valid combination!).
+Once the number of combinations is small enough, it will list them out for you.
+If it has not listed them, choose a pattern that includes one of each known rune.
+In this example, we know that A,C,Q and E are all potential hits, so we could
+enter ACQE, see what it returns and enter those numbers.
+Usually one or two of these gets your list small enough.
+
+
+Step 7
+------
+Once the list is small enough, you will see a set to choose from.
+Start with the first pattern in the list and enter it.
+In this example, while I on Step 5, it provided me the 'small list', so I was able
+to jump right to Step 7.
+
+	Enter your guess (4 symbols, no spaces):
+	> wwxx
+	Enter exact and misplaced counts on one line (e.g., '1 2'):
+	> 1 0
+	Remaining possible patterns: 12
+	Candidates: ['ccqx', 'ccxq', 'ceax', 'cexa', 'cwaq', 'cwqa', 'ecax', 'ecxa', 'ewaa', 'wcaq', 'wcqa', 'weaa']
+
+Here we will enter CCQX and see what it returns.
+We see that it returned 2,0, which now reduced the list to 4 patterns!
+
+	Enter your guess (4 symbols, no spaces):
+	> ccqx
+	Enter exact and misplaced counts on one line (e.g., '1 2'):
+	> 2 0
+	Remaining possible patterns: 4
+	Candidates: ['ceax', 'cwqa', 'ecax', 'wcqa']
+
+We now enter the first item in the new list, CEAX.
+For this example, this was the solution, and the Vault was unlocked.
+No need to continue, but if you entered the results, this is what you would see.
+
+	Enter your guess (4 symbols, no spaces):
+	> ceax
+	Enter exact and misplaced counts on one line (e.g., '1 2'):
+	> 4 0
+	Remaining possible patterns: 1
+	Candidates: ['ceax']
+Solution found: ceax
+
+Final Notes
+-----------
+If you ever see a message saying:
+
+	No possible solutions remain — inconsistent clues.
+
+This means you entered something incorrectly.
+You will need to exit the utility and start again, carefully checking your input information.
+In every case so far, when I saw this message, it was user error.
+
+
+Credits
+-------
+This utility was generated using CoPilot AI.
+
+
+
